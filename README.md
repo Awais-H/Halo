@@ -1,6 +1,6 @@
 # Halo Monorepo
 
-[Project Demo Video](https://youtu.be/y_XIrJ0hZVw)
+[![Watch the demo](https://img.youtube.com/vi/y_XIrJ0hZVw/hqdefault.jpg)](https://youtu.be/y_XIrJ0hZVw)
 
 Healthcare communication and monitoring monorepo with:
 - an integrated hospital app (`frontend/Healthcare-Frontend`) using Next.js + Three.js
@@ -34,13 +34,6 @@ DOCTOR_API_BASE_URL=http://127.0.0.1:8000
 ```
 
 before starting `frontend/Healthcare-Frontend` so Doctor mode points to the correct API.
-
-## Runtime map
-
-| Path | Runtime | Role | Status |
-|---|---|---|---|
-| `Backend/GenAI-Genesis-2026` | FastAPI | API, Twilio webhook orchestration, patient/session data | Active |
-| `frontend/Healthcare-Frontend` | Next.js + Three.js (`@react-three/fiber`, `@react-three/drei`) | Integrated nurse/doctor web app | Active |
 
 ## Structure cleanup applied
 
