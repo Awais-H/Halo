@@ -1,6 +1,11 @@
 # Halo Monorepo
 
-[![Watch the demo](https://img.youtube.com/vi/y_XIrJ0hZVw/hqdefault.jpg)](https://youtu.be/y_XIrJ0hZVw)
+
+https://github.com/user-attachments/assets/ca4e42cd-3007-489d-a2cf-731bdce0e9e3
+
+
+
+
 
 Healthcare communication and monitoring monorepo with:
 - an integrated hospital app (`frontend/Healthcare-Frontend`) using Next.js + Three.js
