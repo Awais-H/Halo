@@ -1,6 +1,3 @@
-# Halo Monorepo
-
-
 https://github.com/user-attachments/assets/ca4e42cd-3007-489d-a2cf-731bdce0e9e3
 
 
