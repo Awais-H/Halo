@@ -81,7 +81,7 @@ DEMO_CALL_SCRIPT = [
     },
     {
         "question": "On a scale of 1-10 how much pain are you feeling?",
-        "answer": "My head hurts around a 5 and I my breathing diffuculty is around an 8.",
+        "answer": "My head hurts around a 5 and my breathing diffuculty is around an 8.",
     },
     {
         "question": "Anything else?",

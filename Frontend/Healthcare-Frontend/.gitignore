@@ -22,8 +22,6 @@ apps/*/dist
 !.env.example
 .venv
 apps/api/data/jobs
-analysis_service/__pycache__/
-analysis_service/analyzer/__pycache__/
 
 # Editor directories and files
 .vscode/*

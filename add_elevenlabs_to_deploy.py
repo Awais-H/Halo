@@ -1,6 +1,6 @@
 """
 Add ELEVENLABS_API_KEY to the Vultr backend .env and restart the service.
-Reads the key from Frontend/Healthcare-Frontend/Backend/GenAI-Genesis-2026/.env
+Reads the key from Backend/GenAI-Genesis-2026/.env
 """
 import os
 import paramiko
@@ -12,7 +12,7 @@ PASSWORD = "!Ya3GYHoY3-PG?%s"
 # Load key from local backend .env
 env_path = os.path.join(
     os.path.dirname(__file__),
-    "Frontend/Healthcare-Frontend/Backend/GenAI-Genesis-2026/.env",
+    "Backend/GenAI-Genesis-2026/.env",
 )
 key = None
 if os.path.exists(env_path):

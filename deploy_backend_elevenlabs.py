@@ -13,7 +13,7 @@ PASSWORD = "!Ya3GYHoY3-PG?%s"
 
 BACKEND_DIR = os.path.join(
     os.path.dirname(__file__),
-    "Frontend/Healthcare-Frontend/Backend/GenAI-Genesis-2026",
+    "Backend/GenAI-Genesis-2026",
 )
 REMOTE_DIR = "/opt/app-backend"
 
