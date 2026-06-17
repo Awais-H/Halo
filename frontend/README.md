@@ -35,7 +35,7 @@ The app now has a top-level mode toggle:
 
 - `Doctor`
   - the integrated patient-calling dashboard adapted from the
-    `GenAI-Genesis-2026` `twilio-and-elevenlabs` branch
+    `GenAI-Genesis-2026` telephony integration branch
   - includes patient CRUD, profile editing, call question authoring,
     live call polling, and call history
 
@@ -161,7 +161,7 @@ No Python or Gemini environment variables are required for the current path.
 For production, deploy the frontend and backend separately:
 
 - Vercel hosts this Next.js app.
-- Vultr hosts the FastAPI backend from `Backend/GenAI-Genesis-2026`.
+- Vultr hosts the FastAPI backend from `backend`.
 
 Use this wiring:
 
@@ -477,7 +477,7 @@ Use:
 
 File:
 
-- [src/lib/live-data/client.ts](/d:/Repositories/Hackathons/Healthcare-Frontend/src/lib/live-data/client.ts)
+- [src/lib/live-data/client.ts](./src/lib/live-data/client.ts)
 
 What it does:
 
@@ -563,19 +563,19 @@ The frontend upload path now uses only the local worker-based heuristic analyzer
 ## Files that matter for integration
 
 - Live room-data route:
-  - [app/api/live-room-data/route.ts](/d:/Repositories/Hackathons/Healthcare-Frontend/app/api/live-room-data/route.ts)
+  - [app/api/live-room-data/route.ts](./app/api/live-room-data/route.ts)
 
 - Live room-data normalizer and mapper:
-  - [src/lib/live-data/apply-live-room-data.ts](/d:/Repositories/Hackathons/Healthcare-Frontend/src/lib/live-data/apply-live-room-data.ts)
+  - [src/lib/live-data/apply-live-room-data.ts](./src/lib/live-data/apply-live-room-data.ts)
 
 - Frontend live-data helper:
-  - [src/lib/live-data/client.ts](/d:/Repositories/Hackathons/Healthcare-Frontend/src/lib/live-data/client.ts)
+  - [src/lib/live-data/client.ts](./src/lib/live-data/client.ts)
 
 - Example live-data payload:
-  - [public/examples/live-room-data.template.json](/d:/Repositories/Hackathons/Healthcare-Frontend/public/examples/live-room-data.template.json)
+  - [public/examples/live-room-data.template.json](./public/examples/live-room-data.template.json)
 
 - Local heuristic upload pipeline:
-  - [src/lib/analysis/pipeline-client.ts](/d:/Repositories/Hackathons/Healthcare-Frontend/src/lib/analysis/pipeline-client.ts)
+  - [src/lib/analysis/pipeline-client.ts](./src/lib/analysis/pipeline-client.ts)
 
 ## Validation
 
@@ -587,4 +587,4 @@ npm test
 
 ## Model credit
 
-The bundled human model credit is preserved in [public/credits/human-model.txt](/d:/Repositories/Hackathons/Healthcare-Frontend/public/credits/human-model.txt).
+The bundled human model credit is preserved in [public/credits/human-model.txt](./public/credits/human-model.txt).

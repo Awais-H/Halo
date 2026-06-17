@@ -65,7 +65,6 @@ handles mic input, STT, TTS, analysis, fall detection, and care note JSON output
 | `speech_analysis.py` | Acoustic summaries + rule-based speech flag derivation. |
 | `fall_detection.py` | MediaPipe Pose based camera fall detection thread and alert callback integration. |
 | `config.py` | Pydantic settings model for Watson credentials/config. |
-| `stt_elevenlabs.py` | Alternate experimental STT helper (not integrated into main flow). |
 | `test_mic.py` | Utility to find a valid `MIC_DEVICE_INDEX` by RMS signal level. |
 | `test_llm.py` | Local sanity script to invoke `ask_watsonx` with sample input. |
 | `care_notes/` | Output JSON files produced by local voice sessions. |
@@ -251,7 +250,7 @@ Important:
 ### 1) Install dependencies
 
 ```bash
-cd /home/zayaan/Downloads/App/Backend/GenAI-Genesis-2026
+cd /home/zayaan/Downloads/App/backend
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
@@ -273,7 +272,7 @@ cp .env.example .env
 ### 3) Run API backend
 
 ```bash
-cd /home/zayaan/Downloads/App/Backend/GenAI-Genesis-2026
+cd /home/zayaan/Downloads/App/backend
 source venv/bin/activate
 uvicorn main:app --host 0.0.0.0 --port 8000
 ```
@@ -281,7 +280,7 @@ uvicorn main:app --host 0.0.0.0 --port 8000
 ### 4) Run local voice chatbot
 
 ```bash
-cd /home/zayaan/Downloads/App/Backend/GenAI-Genesis-2026
+cd /home/zayaan/Downloads/App/backend
 source venv/bin/activate
 export MIC_DEVICE_INDEX=5
 python voice_chatbot.py
@@ -366,7 +365,6 @@ Expected:
 
 - `test_mic.py` checks active input device by RMS.
 - `test_llm.py` validates WatsonX JSON response contract.
-- `stt_elevenlabs.py` exists as optional/experimental helper and is not wired into `main.py` or `voice_chatbot.py`.
 
 ## License
 

@@ -1,68 +1,81 @@
 https://github.com/user-attachments/assets/ca4e42cd-3007-489d-a2cf-731bdce0e9e3
 
+Halo is a healthcare operations and monitoring platform that combines outbound patient calling, doctor workflows, and a nurse-facing 3D hospital digital twin in one integrated stack.
 
+## How It Works
 
+**Upload:** Import a hospital floor plan (PNG/JPG) and reconstruct room layout locally in the browser.
 
+**Visualize:** Explore the floor in a persistent Three.js scene with priority-coded care rooms and occupancy state.
 
-Healthcare communication and monitoring monorepo with:
-- an integrated hospital app (`frontend/Healthcare-Frontend`) using Next.js + Three.js
-- a FastAPI backend (`Backend/GenAI-Genesis-2026`) for doctor/patient/call workflows
+**Assign:** Sync live patient and room data from the backend so only occupied care rooms become interactive.
 
-## What actually runs for each command
+**Inspect:** Open a patient room to view a 3D body model with condition markers mapped to clinical severity and body area.
 
-Run these two processes:
+**Operate:** Switch to Doctor mode to manage patients, author call questions, and launch outbound check-in calls.
 
-1) Backend API
+**Monitor:** Track call session progress and history while backend webhooks orchestrate turn-by-turn phone workflows.
+
+**Iterate:** Update patient records and room assignments; the 3D scene refreshes from the latest backend feed.
+
+## Quick Start
+
+### Prerequisites
+
+- Node.js 18+
+- Python 3.10+
+- MongoDB (local or Atlas)
+- API keys for Twilio Voice (outbound calls)
+- Optional: Gemini API key (live room generation and condition guidance)
+
+### Frontend Setup
 
 ```bash
-cd Backend/GenAI-Genesis-2026
-uvicorn main:app --host 0.0.0.0 --port 8000
-```
-
-2) Integrated frontend (Nurse + Doctor modes, Three.js scene)
-
-```bash
-cd frontend/Healthcare-Frontend
+cd frontend
 npm install
 npm run dev
 ```
 
-This is the primary product path.
+Open `http://localhost:3000`.
 
-If backend runs on `:8000`, set:
+Set the backend URL before Doctor mode will connect correctly:
 
 ```bash
 DOCTOR_API_BASE_URL=http://127.0.0.1:8000
 ```
 
-before starting `frontend/Healthcare-Frontend` so Doctor mode points to the correct API.
+### Backend Setup
 
-## Structure cleanup applied
-
-Removed redundant and legacy subtrees:
-- `frontend/Healthcare-Frontend/Backend/GenAI-Genesis-2026`
-- `frontend/Healthcare-Frontend/analysis_service`
-- `visualization`
-- legacy frontend files under `frontend/` (except `frontend/Healthcare-Frontend`)
-- legacy Flask stack files at repo root (`app.py`, `ai_service.py`, `tts_service.py`, `db.py`, `database.json`, `audio/`, `twilio-test.py`)
-
-Deployment helpers now point to the real backend path:
-- `deploy_backend_elevenlabs.py` -> `Backend/GenAI-Genesis-2026`
-- `add_elevenlabs_to_deploy.py` -> `Backend/GenAI-Genesis-2026/.env`
-
-## Professional project layout (current)
-
-```text
-.
-├── Backend/
-│   └── GenAI-Genesis-2026/        # Active FastAPI backend
-├── frontend/
-│   └── Healthcare-Frontend/       # Active integrated Next.js + Three.js app
-└── README.md
+```bash
+cd backend
+python -m venv venv
+source venv/bin/activate   # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env       # add MongoDB URI, Twilio, and service credentials
+uvicorn main:app --host 0.0.0.0 --port 8000
 ```
 
-## Recommended development workflow
+## Architecture
 
-Treat only these as source-of-truth:
-- `Backend/GenAI-Genesis-2026`
-- `frontend/Healthcare-Frontend`
+### Frontend
+
+- **Next.js and React:** App Router UI with Nurse and Doctor modes
+- **Three.js:** Interactive 3D hospital floor plan and patient body visualization via React Three Fiber and Drei
+- **Next API routes:** Server-side proxy to backend (`/api/doctor/*`) and live room-data merge endpoints
+
+### Backend
+
+- **FastAPI:** Patient CRUD, session history, call initiation, and Twilio webhook orchestration
+- **MongoDB:** Persistent storage for residents, sessions, and call artifacts
+- **Twilio Voice:** Outbound calls with HTTP webhook-driven conversation state machines
+- **Speech and reasoning pipeline:** Transcription, acoustic analysis, and structured clinical summaries for check-in workflows
+
+## Inspiration
+
+Care teams often split their work across phone workflows, spreadsheets, and disconnected monitoring tools. Halo brings those flows into one system: doctors can run structured outreach from a dashboard, while nurses can see who needs attention spatially on a hospital floor instead of parsing static lists.
+
+The goal is to make remote patient check-ins and room-level clinical awareness faster, clearer, and easier to act on in real time.
+
+## License
+
+MIT
